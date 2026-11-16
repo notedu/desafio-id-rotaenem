@@ -4,7 +4,7 @@ Este guia prepara a demonstração no computador local. PostgreSQL, MongoDB Comm
 
 ## Pré-requisitos
 
-- Python compatível com as dependências em `backend/requirements.txt`.
+- Python 3.11–3.14 em build padrão (sem free-threading). O `duckdb==1.5.6` não publica wheel para Python 3.15; nesse caso, `pip` tenta compilar o pacote e precisa de um compilador C++.
 - Node.js e npm compatíveis com `frontend/package-lock.json`.
 - Um PostgreSQL disponível (local ou Neon).
 - MongoDB Community Server disponível para o Back-End e o Hop.
@@ -63,10 +63,12 @@ python -c "import secrets; print(secrets.token_urlsafe(48))"
 Na raiz do projeto, crie o ambiente e instale as dependências:
 
 ```bash
-python3 -m venv .venv
+python3.14 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r backend/requirements.txt
 ```
+
+Confirme que o ambiente foi ativado antes de instalar: `which python` deve apontar para `.venv/bin/python`. Se `python --version` mostrar 3.15 ou `python -m pip` disser que o módulo `pip` não existe, o ambiente antigo ficou incompatível após uma atualização do Python. Instale Python 3.14, saia do ambiente antigo (`deactivate`) e recrie `.venv` com os comandos acima. Depois de instalar as dependências, `python -m uvicorn app.main:app --reload` usa o Uvicorn desse mesmo ambiente.
 
 Para conferir a conexão PostgreSQL sem imprimir a URI:
 

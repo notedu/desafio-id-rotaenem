@@ -28,13 +28,13 @@ docs/      guias de arquitetura, instalação, API, dados, Hop e demonstração
 
 ## Rodar localmente
 
-São necessários Python, Node.js/npm, PostgreSQL, MongoDB Community Server e Apache Hop. PostgreSQL pode ser local ou Neon. Configure as conexões e variáveis conforme [`docs/instalacao-local.md`](docs/instalacao-local.md).
+São necessários Python 3.11–3.14 (build padrão, sem free-threading), Node.js/npm, PostgreSQL, MongoDB Community Server e Apache Hop. PostgreSQL pode ser local ou Neon. Configure as conexões e variáveis conforme [`docs/instalacao-local.md`](docs/instalacao-local.md).
 
 1. Configure `backend/.env` a partir de `backend/.env.example`; aplique `backend/database/postgres/schema.sql` e `seed.sql`. Em uma base existente, aplique também a migration do plano semanal descrita no guia de instalação.
 2. Prepare o ambiente Python e inicie a API:
 
    ```bash
-   python3 -m venv .venv
+   python3.14 -m venv .venv
    source .venv/bin/activate
    python -m pip install -r backend/requirements.txt
    cd backend
